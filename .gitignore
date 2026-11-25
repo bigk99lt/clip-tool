@@ -1,0 +1,18 @@
+# Video and audio files are too big for GitHub - keep them on this computer only
+*.mp4
+*.mov
+*.mkv
+*.webm
+*.avi
+*.wav
+*.mp3
+*.m4a
+
+# Python leftovers
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Secret settings (API keys etc.) - never upload
+.env
