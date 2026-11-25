@@ -1,14 +1,13 @@
 # Next move
 
-**Next:** watch `weapons 27 - tight.mp4` and say how it feels: too choppy, or not tight enough? Then tune the settings and make it again.
+**Next:** cut two clips from `weapons 27 - tight.mp4`: one about hypersonic weapons (Russia, China, US), one about 9/11 and the Pentagon. Waiting on the user's start/end times for each topic (rough is fine).
 
-How to remake it with different settings (it overwrites the old tight file, never the original):
+How to make a clip (`cut_clips.py` is written; the original and tight videos are never changed):
 
-    python cut_silence.py "weapons 27.mp4" --quiet -30 --min-gap 0.5 --pad 0
+    python cut_clips.py "weapons 27 - tight.mp4" --name hypersonic --range 0:20-1:10 --range 2:05-2:30
 
-- `--quiet`: how quiet counts as silence (dB). Lower, e.g. -35, means fewer bits count as quiet.
-- `--min-gap`: shortest pause that gets cut (seconds). Higher, e.g. 0.8, keeps short natural pauses.
-- `--pad`: quiet kept at each side of a cut (seconds). e.g. 0.1 makes cuts feel less sudden.
+- `--range start-end` can be repeated; the parts are joined in time order.
+- `--pad` adds a little extra at each end (default 0.3 s).
 
 ## Where I stopped (2026-11-25)
 - Wrote `cut_silence.py`: finds the quiet gaps with ffmpeg and makes a new "- tight" copy with them cut out.
@@ -17,7 +16,8 @@ How to remake it with different settings (it overwrites the old tight file, neve
 
 ## Order of moves (replaces the old list in clip-tool-plan.md)
 1. ~~Cut silent gaps~~ ✓ done 2026-11-25
-2. Tune the settings (how quiet, how long a pause, padding) ← **next**
+2. ~~Tune the settings~~ skipped: the first cut looked good (user said so, 2026-11-25)
+2b. Cut two topic clips from the tight video: hypersonic weapons, and 9/11 / Pentagon ← **next**
 3. Transcript with word timings → cut "um"s and "uh"s
 4. Cut stutters and repeated words
 5. Pick out the best moments
